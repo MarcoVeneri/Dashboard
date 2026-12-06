@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <title>Traffico</title>
-<meta name="dashboard-build" content="6">
+<meta name="dashboard-build" content="7">
 
 
 <style>
@@ -74,6 +74,34 @@ input{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);b
 
 /* Hide recommendation panel, retain live route comparison and runtime hooks. */
 #decision{display:none!important}
+
+/* Trace UI 2.0 — separate the two routes in light mode, like Train. */
+@media(prefers-color-scheme:light){
+ :root{--bg:#e6edf5;--line:#b8c8d9;--rail:#9db4cd;--muted:#41556c}
+ .content{padding-top:20px}
+ .directionSwitch{gap:4px;padding:4px;background:#d6e1ee;border:1px solid #b8c8d9;border-radius:10px}
+ .directionBtn{border:0;border-radius:7px;min-height:44px;padding:8px 5px}
+ .directionBtn.active{background:#fff;color:#1559bc;box-shadow:0 1px 3px #213b581a}
+ .routes{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:0;border:0;border-radius:0;background:transparent;overflow:visible}
+ .routes:before{display:none}
+ .route{--route-head:#183b64;--route-line:#a9bfd7;--route-tint:#edf4fc;grid-template-columns:minmax(0,1fr) minmax(100px,auto);padding:0 15px 15px;border:1.5px solid var(--route-line);border-radius:14px;background:var(--panel);overflow:hidden;row-gap:9px;box-shadow:0 3px 9px #213b5810}
+ #normalCard{--route-head:#31506d;--route-line:#adbed0;--route-tint:#eef3f8}
+ .route+.route{border-top:1.5px solid var(--route-line)}
+ .route:before{display:none}
+ .routeName{grid-column:1/-1;grid-row:1;margin:0 -15px 4px;padding:13px 15px;background:var(--route-head);color:#fff;font-size:13px;font-weight:800;letter-spacing:.045em;line-height:1.3}
+ .route.recommended .routeName:after{content:"";float:right;width:9px;height:9px;margin:3px 0;border-radius:50%;background:#7bd8a5;box-shadow:0 0 0 3px #ffffff20}
+ .routeMain{grid-column:2;grid-row:2 / span 2;padding:10px 11px;background:var(--route-tint);border:1px solid #d7e3ef;border-radius:9px;gap:7px}
+ .routeStatus{grid-column:1;grid-row:2;align-self:start;margin-top:3px;font-size:11px}
+ .routeDetail{grid-column:1;grid-row:3;align-self:start;font-size:12px}
+ .routeTime{font-size:clamp(30px,8.5vw,41px)}
+ .routeEta{font-size:22px}
+ .trafficBar{margin-top:5px;height:6px;background:#dce5ef}
+ .diff{padding-top:8px;border-top:1px solid #d5e0ec;margin-top:1px}
+ .diff:empty{display:none}
+ @media(min-width:640px){.route{padding:0 17px 17px}.routeName{margin:0 -17px 5px;padding:14px 17px}.routeMain{flex-direction:row;align-items:center;gap:20px}.routeEta{font-size:24px}}
+ @media(max-width:350px){.route{padding:0 11px 11px;grid-template-columns:minmax(0,1fr) minmax(85px,auto);column-gap:7px}.routeName{margin:0 -11px 4px;padding:12px 11px}.routeMain{padding:9px 7px}.routeTime{font-size:26px}.routeEta{font-size:18px}}
+}
+
 </style>
 </head>
 <body>
