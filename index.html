@@ -6,8 +6,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101722" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <title>Traffico</title>
-<meta name="dashboard-build" content="3">
+<meta name="dashboard-build" content="4">
 <style>
 :root{
   --bg:#f3f5f8;--panel:rgba(255,255,255,.78);--panelSolid:#fff;--ink:#0d1424;--muted:#707a8d;
@@ -139,47 +139,83 @@ input{width:100%;height:47px;border-radius:14px;border:1px solid var(--line);bac
  .app{width:min(100%,720px);padding:24px}.routes{grid-template-columns:1fr;gap:14px}.route{min-height:190px;padding:20px}.routeTime{font-size:64px}.routeEta{font-size:64px!important}.decisionTitle{font-size:38px}
 }
 </style>
-<style id="aura-2027">
-/* AURA 2027 — Traffico / visual layer 1.0; no runtime dependencies */
-:root{color-scheme:light dark;--bg:#dbe7f3;--panel:#ffffff80;--panelSolid:#f0f5fb;--ink:#172c45;--muted:#415b74;--line:#ffffffc9;--green:#21965f;--green2:#16804f;--red:#da5265;--red2:#b82e48;--orange:#c48029;--blue:#2269b7;--shadow:0 12px 30px #38587917;--aura-glass:linear-gradient(155deg,#ffffffb8,#f5f9ff65 48%,#e0ebfa62);--aura-edge:inset 0 1px 1px #fff,0 8px 22px #38587914;--good:#176e4c;--bad:#a42e48;--warn:#8b5616;--good-bg:#ddf4e8;--bad-bg:#fbe2e8;--warn-bg:#fff0d5}
-html{background:var(--bg);color:var(--ink)}
-body{background:radial-gradient(ellipse at 10% 0%,#ffffff95 0,transparent 48%),radial-gradient(ellipse at 97% 82%,#b4c6e7 0,transparent 55%),linear-gradient(148deg,#e9f2f7,#d1e2ee 48%,#bccce3);background-attachment:fixed;isolation:isolate;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
-body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:49% 51% 56% 44% / 43% 42% 58% 57%;transform:rotate(-30deg)}
-body::before{width:125vmax;height:58vmax;left:-42vmax;top:-23vmax;background:linear-gradient(164deg,#ffffff95,#ebf9fc55 30%,#9fb5d277 70%,#e8effa80);box-shadow:inset 0 1px 5px #fff8,0 10px 60px #7f9abb24;filter:blur(3px)}
-body::after{width:133vmax;height:65vmax;right:-54vmax;bottom:-34vmax;background:linear-gradient(145deg,#eef1fc,#b8cadf 34%,#9eaac9 65%,#ccd9ec);box-shadow:inset 0 2px 6px #ffffff90,0 -8px 45px #879cbe40;filter:blur(5px)}
-.app{width:min(100%,580px);padding:calc(max(12px,env(safe-area-inset-top)) + 8px) max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.header{align-items:center;padding:3px 2px 16px;gap:8px}.header>div:first-child{min-width:0}.eyebrow{font-size:11px;font-weight:650;line-height:1.35;color:var(--muted)}
-h1{font-size:clamp(28px,8.5vw,39px);line-height:1.06;font-weight:620;letter-spacing:-.055em;margin:4px 0 5px}.meta{font-size:11px;line-height:1.35}
-.actions{gap:7px;flex-shrink:0}.circle{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--aura-glass);box-shadow:var(--aura-edge);color:var(--ink);font-size:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .18s}.circle:active{transform:scale(.91)}.circle:disabled{opacity:.6;cursor:default}
-.directionSwitch{margin:0 0 12px;padding:4px;gap:4px;border-radius:25px;background:#a5bdd429;border:1px solid var(--line);box-shadow:inset 0 1px 3px #38587913}
-.directionBtn{min-height:44px;border-radius:21px;padding:6px 5px;font-size:11px;font-weight:650;line-height:1.25;color:var(--muted)}.directionBtn.active{background:var(--aura-glass);color:var(--ink);box-shadow:var(--aura-edge);border:1px solid var(--line)}
-.decision,.route{border:1px solid var(--line);border-radius:26px;background:var(--aura-glass);color:var(--ink);box-shadow:var(--aura-edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.decision{padding:14px;margin-bottom:12px;--state:var(--muted);--statebg:var(--panel)}.decision.a1{--state:var(--good);--statebg:var(--good-bg);background:linear-gradient(135deg,#f9fffbba,#d6f1e4d9)}.decision.noa1{--state:var(--bad);--statebg:var(--bad-bg);background:linear-gradient(135deg,#fff8fbcc,#f3d9e3da)}.decision.tie,.decision.loading{background:var(--aura-glass)}.decision::after{display:none}
-.decisionTop{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px}.decisionIcon{width:44px;height:44px;border-radius:16px;background:var(--statebg);color:var(--state);font-size:23px;border:1px solid var(--line);box-shadow:var(--aura-edge)}.decisionKicker{font-size:9px;letter-spacing:.08em;font-weight:700;opacity:1;color:var(--state)}.decisionTitle{font-size:clamp(18px,5.5vw,26px);font-weight:750;line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere;color:var(--state)}.decisionSub{font-size:11px;line-height:1.4;color:var(--muted);opacity:1;margin-top:4px}.live{font-size:9px;align-self:start;margin:0;padding:5px 7px;background:var(--panel);color:var(--state);border:1px solid var(--line);white-space:nowrap}
-.routes{gap:12px}.route{min-height:0;padding:15px 16px;position:relative;overflow:hidden}.route.recommended{outline:2px solid #2e9c6788;outline-offset:-2px;box-shadow:var(--aura-edge),0 8px 26px #21965f15}
-.routeName{font-size:10px;letter-spacing:.095em;font-weight:750;color:var(--muted);line-height:1.3}
-.routeMain{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:8px}.routeMain>div:first-child{white-space:nowrap;min-width:0}
-.routeTime{font-size:clamp(38px,12vw,56px);font-weight:330;letter-spacing:-.07em;font-variant-numeric:tabular-nums;line-height:1;display:inline-block;margin:0}.routeUnit{font-size:13px;font-weight:550;margin-left:4px}
-.routeEta{font-size:clamp(27px,8vw,40px)!important;font-weight:480;line-height:1.04;letter-spacing:-.045em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}.routeEta span{display:block;font-size:9px;line-height:1.3;margin:0 0 4px;letter-spacing:.08em;font-weight:650;color:var(--muted)}
-.routeStatus{font-size:10px;letter-spacing:.025em;line-height:1.25;padding:6px 9px;margin-top:10px;font-weight:750;box-shadow:none}.routeStatus.ok{background:var(--good-bg);color:var(--good);box-shadow:none}.routeStatus.warn{background:var(--warn-bg);color:var(--warn);box-shadow:none}.routeStatus.bad{background:var(--bad-bg);color:var(--bad);box-shadow:none}.routeStatus.neutral{background:var(--panel);color:var(--muted)}
-.routeDetail{font-size:11px;line-height:1.42;margin-top:7px;min-height:0;overflow-wrap:anywhere}.diff{font-size:11px;margin-top:5px;color:var(--muted);font-weight:650}.diff:empty{margin:0}
-.trafficBar{height:5px;margin-top:10px;background:#7891b42b}.trafficFill{background:var(--green)}.trafficFill.warn{background:var(--orange)}.trafficFill.bad{background:var(--red)}
-.error{border-radius:18px;background:var(--bad-bg);color:var(--bad);border:1px solid #e78ba94d;font-size:12px}
-.modal{background:#152c4750;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.sheet{background:var(--panelSolid);border:1px solid var(--line);border-radius:30px;color:var(--ink);max-height:calc(100dvh - 20px);overflow:auto}.sheetTitle{font-size:24px;font-weight:650}.sheet p,.sheetMsg,.version{font-size:12px;line-height:1.4}label{font-size:12px}input{background:var(--panel);border-radius:17px;border:1px solid var(--line)}.save{border-radius:24px;background:linear-gradient(150deg,#438ad2,#2269b7);color:white;box-shadow:0 6px 15px #2269b730;font-size:15px}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media(max-width:370px){.app{padding-left:12px;padding-right:12px}.actions{gap:5px}.decisionTop{grid-template-columns:38px minmax(0,1fr) auto;gap:7px}.decisionIcon{width:38px;height:38px}.route{padding:13px 14px}.directionBtn{font-size:10px}}
-@media(max-height:720px) and (max-width:759px){.app{padding-top:max(8px,env(safe-area-inset-top))}.header{padding-bottom:10px}.directionSwitch{margin-bottom:8px}.decision{padding:11px;margin-bottom:8px}.routes{gap:8px}.route{padding:12px 14px}.routeTime{font-size:42px}.routeEta{font-size:31px!important}.routeStatus{margin-top:7px}.routeDetail{margin-top:5px}}
-@media(min-width:760px){.app{width:min(100%,900px);padding:32px}.routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.route{padding:22px;min-height:190px}.decision{padding:20px}.routeTime{font-size:56px}.routeEta{font-size:39px!important}}
-@media(prefers-color-scheme:dark){:root{--bg:#172336;--ink:#f2f5ff;--muted:#bacbdf;--line:#ffffff30;--panel:#ffffff0b;--panelSolid:#24344a;--aura-glass:linear-gradient(155deg,#ffffff1e,#ffffff07 60%,#151f352e);--aura-edge:inset 0 1px 1px #ffffff35,0 10px 24px #050d2038;--good:#a1e9c1;--bad:#ffafbe;--warn:#ffdc94;--good-bg:#254d40;--bad-bg:#5b3246;--warn-bg:#51412b;--green:#70cea0;--red:#f0839c;--orange:#e5b46d;--blue:#a0c9fa}body{background:linear-gradient(150deg,#1c344b,#15263c 52%,#282c49)}body::before{background:linear-gradient(160deg,#54758b,#324961 44%,#29364f);box-shadow:inset 0 1px 4px #a8c6e440,0 10px 50px #0002}body::after{background:linear-gradient(135deg,#405776,#303c56 40%,#282a46 75%,#414760);box-shadow:inset 0 2px 6px #a5bdd835,0 -8px 45px #0002}.decision.a1{background:linear-gradient(135deg,#31564cdb,#233b3bd9)}.decision.noa1{background:linear-gradient(135deg,#603d50d9,#372c41e0)}.route.recommended{outline-color:#70cea088}.directionSwitch{background:#ffffff08}}
+<style>
+
+/* TRACE UI 1.0 — Traffico. Presentation only. */
+:root{
+ --bg:#eef2f7;--panel:#fff;--panelSolid:#fff;--ink:#17243a;--muted:#58677c;--line:#dce4ee;
+ --blue:#2463d9;--green:#16905d;--green2:#087347;--orange:#ce790e;--red:#cf3c49;--red2:#a92536;
+ --shadow:0 3px 12px #24374f0b;--accent-bg:#e8f0ff;--ok-bg:#e3f5eb;--ok-ink:#087347;
+ --warn-bg:#fff0d9;--warn-ink:#92530b;--bad-bg:#fde9eb;--bad-ink:#a92536;--neutral-bg:#edf1f6;
+ --header:#172c4d;--header-muted:#d0def0;
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#101722;--panel:#192333;--panelSolid:#192333;--ink:#f2f6fc;--muted:#aab8cb;--line:#2d3b50;
+ --blue:#81aaff;--green:#58c895;--green2:#58c895;--orange:#f2b35f;--red:#f47786;--red2:#f47786;
+ --shadow:none;--accent-bg:#233854;--ok-bg:#1a3b32;--ok-ink:#8ae0b0;--warn-bg:#42351f;--warn-ink:#ffd18b;
+ --bad-bg:#492a35;--bad-ink:#ffa6af;--neutral-bg:#273345;--header:#1d304d;--header-muted:#cbd9ed;}
+}
+html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100dvh}
+.app{width:min(100%,720px);padding:max(15px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.header{position:relative;display:flex;align-items:flex-start;gap:12px;padding:18px 16px 16px;margin:0 0 12px;background:var(--header);color:#fff;border-radius:20px;box-shadow:var(--shadow)}
+.header>div:first-child{min-width:0;flex:1}
+.header>div:first-child::before{content:"TRAFFICO  /  TRACE UI";display:block;color:var(--header-muted);font-size:10px;font-weight:800;letter-spacing:.13em;margin-bottom:12px}
+.eyebrow{font-size:13px;font-weight:650;color:#fff;line-height:1.35;overflow-wrap:anywhere}
+h1{font-size:23px;font-weight:750;line-height:1.12;letter-spacing:-.03em;margin:8px 0 5px}
+.meta{font-size:11px;color:var(--header-muted);line-height:1.45}
+.actions{gap:7px;flex-shrink:0}
+.circle{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:21px}
+.header .circle{border-color:#ffffff30;background:#ffffff13;color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.directionSwitch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:4px;gap:4px;margin:0 0 12px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.directionBtn{border-radius:10px;min-height:46px;padding:7px 8px;line-height:1.25;font-size:12px;font-weight:720}
+.directionBtn.active{color:var(--blue);background:var(--accent-bg);box-shadow:none}
+.decision,.decision.a1,.decision.noa1,.decision.tie,.decision.loading{position:relative;overflow:hidden;padding:15px 14px;margin:0 0 14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;box-shadow:var(--shadow)}
+.decision.a1,.decision.noa1{border-left-color:var(--green)}
+.decision.tie,.decision.loading{border-left-color:var(--muted)}
+.decision::after{display:none}
+.decisionTop{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:11px;align-items:center}
+.decisionIcon{width:42px;height:42px;min-width:42px;border-radius:12px;background:var(--accent-bg);color:var(--blue);font-size:22px}
+.decision.a1 .decisionIcon,.decision.noa1 .decisionIcon{background:var(--ok-bg);color:var(--ok-ink)}
+.decisionKicker{font-size:10px;letter-spacing:.075em;color:var(--muted);opacity:1;font-weight:750}
+.decisionTitle{font-size:23px;line-height:1.1;letter-spacing:-.035em;font-weight:850;margin:4px 0 0;overflow-wrap:anywhere}
+.decisionSub{font-size:12px;line-height:1.45;color:var(--muted);opacity:1;margin-top:5px}
+.live{margin:0;align-self:start;border-radius:7px;padding:6px 7px;background:var(--neutral-bg);color:var(--muted);font-size:10px;letter-spacing:.025em;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.decision:not(.loading) .live{background:var(--accent-bg);color:var(--blue)}
+.routes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.route{position:relative;min-height:0;padding:16px 16px 15px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden}
+.route::before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:3px;border-radius:0 3px 3px 0;background:var(--line)}
+.route.recommended{border-color:var(--green);outline:none}
+.route.recommended::before{background:var(--green)}
+.routeName{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:13px;font-weight:780;letter-spacing:.025em;line-height:1.25}
+.routeName::before{content:"A1";display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:var(--ok-bg);color:var(--ok-ink);font-size:13px;font-weight:850;letter-spacing:0}
+#normalCard .routeName::before{content:"↗";background:var(--accent-bg);color:var(--blue);font-size:21px}
+.routeMain{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin:15px 0 0}
+.routeTime{font-size:clamp(42px,12vw,60px);font-weight:820;line-height:.98;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.routeUnit{font-size:13px;font-weight:650;color:var(--muted);margin-left:4px}
+.routeEta{font-size:clamp(26px,7vw,34px)!important;font-weight:760;letter-spacing:-.045em;line-height:1.04;text-align:right;font-variant-numeric:tabular-nums}
+.routeEta span{display:block;font-size:10px;letter-spacing:.09em;margin:0 0 5px;color:var(--muted);font-weight:750}
+.routeStatus,.routeStatus.ok,.routeStatus.warn,.routeStatus.bad,.routeStatus.neutral{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border-radius:7px;box-shadow:none;font-size:11px;font-weight:800;letter-spacing:.015em;margin-top:14px}
+.routeStatus::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.routeStatus.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.routeStatus.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.routeStatus.bad{background:var(--bad-bg);color:var(--bad-ink)}
+.routeStatus.neutral{background:var(--neutral-bg);color:var(--muted)}
+.routeDetail{min-height:0;font-size:12px;line-height:1.45;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.trafficBar{height:6px;margin-top:12px;background:var(--neutral-bg);border-radius:4px}
+.trafficFill{border-radius:4px;background:var(--green)}
+.trafficFill.warn{background:var(--orange)}.trafficFill.bad{background:var(--red)}
+.diff{margin-top:7px;font-size:12px;font-weight:750;line-height:1.4}
+.error{background:var(--bad-bg);color:var(--bad-ink);border:1px solid var(--line);font-size:12px;padding:12px;border-radius:12px}
+.modal{background:#07122199;backdrop-filter:none;-webkit-backdrop-filter:none}
+.sheet{border-radius:20px;background:var(--panelSolid);color:var(--ink);padding:18px 18px max(18px,env(safe-area-inset-bottom));box-shadow:0 12px 45px #0003}
+.sheet p{font-size:13px}.sheetTitle{font-size:22px}label{font-size:12px}
+input{background:var(--bg);border-radius:10px}.save{background:var(--blue);color:var(--panelSolid);border-radius:10px;font-size:15px}
+.sheetMsg,.version{font-size:11px}
+@media(min-width:640px){.app{padding:24px}.routes{grid-template-columns:repeat(2,minmax(0,1fr))}.header{padding:22px}.decision{padding:18px}.decisionTitle{font-size:27px}}
+@media(max-width:360px){.app{padding-left:10px;padding-right:10px}.header{padding:14px 12px}.actions{gap:4px}.header .circle{width:40px;height:44px}.decisionTop{grid-template-columns:34px minmax(0,1fr) auto;gap:7px}.decisionIcon{width:34px;height:34px;min-width:34px}.decisionTitle{font-size:19px}.directionBtn{font-size:11px}.route{padding:14px 13px 14px 17px}}
 @media(prefers-reduced-motion:reduce){.circle,.trafficFill{transition:none}}
-
-/* Visible version signature and glass route symbols */
-.app::before{content:"TRAFFICO  /  AURA 2027";display:block;margin:0 2px 9px;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.14em}
-.routeName{display:flex;align-items:center;gap:8px}
-.routeName::before{display:grid;place-items:center;content:"A1";width:32px;height:32px;flex:none;border-radius:10px;background:linear-gradient(145deg,#66b98e,#277653);color:#fff;font-size:12px;letter-spacing:-.03em;box-shadow:inset 0 1px 1px #ffffff80}
-#normalCard .routeName::before{content:"↗";background:linear-gradient(145deg,#a4c7f5,#5283c6);font-size:21px}
-@media(max-height:720px) and (max-width:759px){.app::before{margin-bottom:5px}.routeName::before{width:26px;height:26px;border-radius:8px}}
-
 </style>
 </head>
 <body>
