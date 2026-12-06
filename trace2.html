@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <title>Traffico</title>
-<meta name="dashboard-build" content="5">
+<meta name="dashboard-build" content="6">
 
 
 <style>
@@ -71,6 +71,9 @@ input{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);b
 @media(min-width:640px){.content{padding:25px}.header{border-radius:0 0 14px 14px}.routes{padding-left:42px;padding-right:20px}.routes:before{left:23px}.route:before{left:-25px}.route{padding:20px 4px 20px 0}.routeMain{flex-direction:row;align-items:center;gap:22px}.routeEta{font-size:24px}.routeName{font-size:17px}}
 @media(max-width:350px){.content{padding-left:10px;padding-right:10px}.routeName{font-size:12px}.routeTime{font-size:26px}.routeEta{font-size:18px}.decisionTop{grid-template-columns:28px minmax(0,1fr) auto;gap:6px}.decisionIcon{width:28px;height:28px}.decisionTitle{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.trafficFill{transition:none}}
+
+/* Hide recommendation panel, retain live route comparison and runtime hooks. */
+#decision{display:none!important}
 </style>
 </head>
 <body>
