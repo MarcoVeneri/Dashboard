@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132b4c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#142b49" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Traffico">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<title>Traffico</title>
+<meta name="dashboard-build" content="5">
+
+
+<style>
+
+/* TRACE UI 2.0 — journey board; all runtime IDs preserved */
+:root{color-scheme:light dark;--bg:#f4f6fa;--panel:#fff;--ink:#17243a;--muted:#52647a;--line:#dce4ed;--accent:#1559bc;--tint:#eaf2ff;--green:#107947;--greenbg:#e6f4eb;--red:#b92e40;--redbg:#fdecef;--orange:#965405;--orangebg:#fff0d6;--rail:#cbd8e8;--head:#132b4c}
+@media(prefers-color-scheme:dark){:root{--bg:#101824;--panel:#1a2636;--ink:#edf3fb;--muted:#a9b9cd;--line:#344256;--accent:#8ab7ff;--tint:#253b58;--green:#7bd8a5;--greenbg:#204537;--red:#ff9ba5;--redbg:#472936;--orange:#ffd18b;--orangebg:#47381e;--rail:#40536d;--head:#142b49}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.app{width:min(100%,760px);margin:auto;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(15px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) 15px max(17px,env(safe-area-inset-left));background:var(--head);color:#fff}
+.brand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:800;letter-spacing:-.045em}.brandmark{width:26px;height:26px;display:grid;place-items:center;background:#fff;color:var(--head);border-radius:8px;font-size:19px;line-height:1}.buildMark{font-size:9px;letter-spacing:.08em;font-weight:750;color:#c1d5ef;margin-top:3px}
+.actions{display:flex;gap:7px;flex-shrink:0}.circle{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:22px}.header .circle{background:#ffffff12;border-color:#ffffff30;color:#fff}
+.content{padding:18px max(15px,env(safe-area-inset-right)) 0 max(15px,env(safe-area-inset-left))}
+.intro{margin:0 0 17px}.eyebrow{font-size:clamp(22px,6.6vw,32px);line-height:1.13;font-weight:820;letter-spacing:-.04em;margin:0 0 6px;overflow-wrap:anywhere}
+#greeting{font-size:12px;font-weight:650;color:var(--muted);margin:0 0 4px}.meta{font-size:12px;color:var(--muted);line-height:1.45}
+.directionSwitch{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 0 18px;gap:14px}
+.directionBtn{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);min-height:48px;padding:8px 3px;font-size:12px;font-weight:700;line-height:1.35}.directionBtn.active{border-bottom-color:var(--accent);color:var(--accent)}
+.error{display:none;background:var(--redbg);color:var(--red);font-size:12px;line-height:1.4;padding:12px;margin:0 0 14px;border-radius:8px}.error.show{display:block}
+.decision{margin:0 0 22px;background:var(--tint);border-radius:12px;border:1px solid var(--line);padding:13px 14px;color:var(--ink)}.decision.a1,.decision.noa1{background:var(--greenbg)}
+.decisionTop{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:start}.decisionIcon{display:grid;place-items:center;font-size:21px;color:var(--accent);width:32px;height:32px;background:var(--panel);border-radius:50%}.decision.a1 .decisionIcon,.decision.noa1 .decisionIcon{color:var(--green)}
+.decisionKicker{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.06em}.decisionTitle{font-size:21px;font-weight:820;line-height:1.1;letter-spacing:-.025em;margin:4px 0}.decisionSub{font-size:12px;line-height:1.4;color:var(--muted)}
+.live{font-size:9px;line-height:1.2;font-weight:800;color:var(--accent);padding:5px 6px;border-radius:5px;background:var(--panel);white-space:nowrap;align-self:start}
+.boardTitle{font-size:20px;letter-spacing:-.025em;font-weight:790;margin:0 0 4px}.boardCaption{font-size:12px;color:var(--muted);margin:0 0 12px}
+.routes{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0 12px 0 34px}
+.routes:before{content:"";position:absolute;left:19px;top:31px;bottom:40px;width:2px;background:var(--rail)}
+.route{position:relative;padding:16px 2px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,auto);column-gap:10px;row-gap:7px;align-items:start;min-width:0}
+.route+.route{border-top:1px solid var(--line)}
+.route:before{content:"";position:absolute;left:-21px;top:21px;width:10px;height:10px;background:var(--panel);border:2px solid var(--accent);border-radius:50%;box-sizing:content-box}
+.route.recommended:before{border-color:var(--green);background:var(--green);box-shadow:0 0 0 3px var(--greenbg)}
+.routeName{grid-column:1;font-size:14px;font-weight:800;line-height:1.3;letter-spacing:0;align-self:start}
+.routeMain{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;white-space:nowrap}
+.routeMain>div:first-child{display:flex;align-items:baseline;gap:3px}
+.routeTime{font-size:clamp(29px,8vw,40px);font-weight:820;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.routeUnit{font-size:11px;color:var(--muted);font-weight:650}
+.routeEta{font-size:21px;font-weight:760;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums}.routeEta span{font-size:9px;letter-spacing:.03em;color:var(--muted);font-weight:700;margin-right:5px}
+.routeStatus{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:5px;max-width:100%;font-size:10px;font-weight:800;border-radius:5px;padding:5px 7px;line-height:1.25;overflow-wrap:anywhere}
+.routeStatus:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.routeStatus.ok{background:var(--greenbg);color:var(--green)}.routeStatus.warn{background:var(--orangebg);color:var(--orange)}.routeStatus.bad{background:var(--redbg);color:var(--red)}.routeStatus.neutral{background:var(--tint);color:var(--muted)}
+.routeDetail{grid-column:1;font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.trafficBar{grid-column:1/-1;background:var(--line);height:5px;overflow:hidden;border-radius:3px;margin-top:4px}
+.trafficFill{width:0;height:100%;background:var(--green);border-radius:3px;transition:width .3s ease}.trafficFill.warn{background:var(--orange)}.trafficFill.bad{background:var(--red)}
+.diff{grid-column:1/-1;font-size:12px;line-height:1.4;font-weight:750;color:var(--muted)}.diff:empty{display:none}.route.recommended .diff{color:var(--green)}
+.sourceNote{font-size:11px;line-height:1.5;color:var(--muted);margin:13px 0 0;text-align:center}
+.modal{display:none;position:fixed;inset:0;z-index:1000;background:#08121db0;align-items:flex-end;justify-content:center;padding:12px}.modal.open{display:flex}
+.sheet{width:min(100%,470px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 18px max(18px,env(safe-area-inset-bottom));box-shadow:0 12px 40px #0003}
+.sheetHead{display:flex;align-items:center;justify-content:space-between}.sheetTitle{font-size:22px;font-weight:800}.sheet p{font-size:13px;color:var(--muted);line-height:1.45}label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px}
+input{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;color:var(--ink);font-size:16px}.save{width:100%;height:48px;margin-top:14px;border:0;border-radius:8px;background:#1559bc;color:#fff;font-weight:750}.sheetMsg,.version{font-size:11px;color:var(--muted);margin-top:10px}
+@media(min-width:640px){.content{padding:25px}.header{border-radius:0 0 14px 14px}.routes{padding-left:42px;padding-right:20px}.routes:before{left:23px}.route:before{left:-25px}.route{padding:20px 4px 20px 0}.routeMain{flex-direction:row;align-items:center;gap:22px}.routeEta{font-size:24px}.routeName{font-size:17px}}
+@media(max-width:350px){.content{padding-left:10px;padding-right:10px}.routeName{font-size:12px}.routeTime{font-size:26px}.routeEta{font-size:18px}.decisionTop{grid-template-columns:28px minmax(0,1fr) auto;gap:6px}.decisionIcon{width:28px;height:28px}.decisionTitle{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.trafficFill{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="header"><div><div class="brand"><span class="brandmark" aria-hidden="true">↗</span>Traffico</div><div class="buildMark">TRACE UI 2.0 · JOURNEY BOARD</div></div><div class="actions">
+      <button id="refreshBtn" class="circle" type="button" aria-label="Aggiorna">↻</button>
+      <button id="settingsBtn" class="circle" type="button" aria-label="Impostazioni">⚙︎</button>
+    </div></header>
+<div class="content">
+<section class="intro"><div id="routeEyebrow" class="eyebrow">Reggello → Firenze · Via Panciatichi</div><h1 id="greeting">Buongiorno</h1><div id="meta" class="meta">Traffico live · aggiornamento automatico</div></section>
+
+  
+
+  <div class="directionSwitch" role="tablist" aria-label="Direzione traffico">
+    <button id="dirOut" class="directionBtn active" type="button" role="tab" aria-selected="true">Andata · Casa → Firenze</button>
+    <button id="dirBack" class="directionBtn" type="button" role="tab" aria-selected="false">Ritorno · Firenze → Casa</button>
+  </div>
+
+  <div id="errorBox" class="error"></div>
+
+  <section id="decision" class="decision loading" aria-live="polite">
+    <div class="decisionTop">
+      <div id="decisionIcon" class="decisionIcon">↻</div>
+      <div>
+        <div class="decisionKicker">SCELTA CONSIGLIATA</div>
+        <div id="decisionTitle" class="decisionTitle">CONTROLLO TRAFFICO</div>
+        <div id="decisionSub" class="decisionSub">Confronto A1 e strada normale…</div>
+      </div>
+      <div id="decisionLive" class="live">LIVE</div>
+    </div>
+  </section>
+
+  <h2 class="boardTitle">Confronto percorsi</h2><p class="boardCaption">Durata del viaggio e orario di arrivo</p><section class="routes" aria-label="Confronto percorsi">
+    <article id="a1Card" class="route">
+      <div class="routeName">A1 · AUTOSTRADA</div>
+      <div class="routeMain"><div><span id="a1Time" class="routeTime">--</span><span class="routeUnit">min</span></div><div id="a1Eta" class="routeEta"><span>ARRIVO</span>--:--</div></div>
+      <div id="a1Status" class="routeStatus neutral">IN ATTESA</div>
+      <div id="a1Detail" class="routeDetail">Traffico A1 in caricamento…</div>
+      <div class="trafficBar"><div id="a1Bar" class="trafficFill"></div></div>
+      <div id="a1Diff" class="diff"></div>
+    </article>
+
+    <article id="normalCard" class="route">
+      <div class="routeName">STRADA NORMALE</div>
+      <div class="routeMain"><div><span id="normalTime" class="routeTime">--</span><span class="routeUnit">min</span></div><div id="normalEta" class="routeEta"><span>ARRIVO</span>--:--</div></div>
+      <div id="normalStatus" class="routeStatus neutral">ALTERNATIVA</div>
+      <div id="normalDetail" class="routeDetail">Percorso senza autostrada</div>
+      <div class="trafficBar"><div id="normalBar" class="trafficFill"></div></div>
+      <div id="normalDiff" class="diff"></div>
+    </article>
+  </section>
+<p class="sourceNote">Dati traffico TomTom · confronto A1 e strada normale</p></div></main>
+
+<div id="settingsDialog" class="modal" aria-hidden="true">
+  <form id="settingsForm" class="sheet">
+    <div class="sheetHead">
+      <div class="sheetTitle">Impostazioni</div>
+      <button id="closeBtn" class="circle" type="button" style="width:38px;height:38px">×</button>
+    </div>
+    <p>La chiave TomTom viene salvata solo nel browser di questo dispositivo. Non viene inserita nei file GitHub.</p>
+    <label for="tomtomKey">Chiave API TomTom</label>
+    <input id="tomtomKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Incolla la chiave">
+    <button class="save" type="submit">Salva e verifica</button>
+    <div id="sheetMsg" class="sheetMsg"></div>
+    <div class="version">Traffico · Trace UI 2.0</div>
+  </form>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const BUILD="37.22";
+const $=s=>document.querySelector(s);
+const HOME_ADDR="Via J. F. Kennedy 9, Reggello, Firenze, Italia";
+const WORK_ADDR="Via Panciatichi 17, Firenze, Italia";
+const NORMAL_VIAS=[
+ {lat:43.77477,lon:11.43109}, // Pontassieve
+ {lat:43.79028,lon:11.39310}, // Sieci
+ {lat:43.78437,lon:11.36114}, // Compiobbi
+ {lat:43.76646,lon:11.31282}  // Rovezzano
+];
+const INCISA={lat:43.66393,lon:11.45768};
+const A1_CHIANTI={lat:43.73004,lon:11.33241};
+const FIRENZE_SUD={lat:43.74225,lon:11.28054};
+
+const KEY_STORE="morning.tomtomApiKey.v30";
+const POS_STORE="morning.positions.v36";
+const DATA_STORE="morning.lastTraffic.v38";
+const BACK_DATA_STORE="morning.lastTrafficReturn.v2";
+const REFRESH_MS=5*60*1000;
+let currentDirection="out";
+
+const ui={
+ greeting:$("#greeting"),eyebrow:$("#routeEyebrow"),meta:$("#meta"),refresh:$("#refreshBtn"),settings:$("#settingsBtn"),error:$("#errorBox"),
+ dirOut:$("#dirOut"),dirBack:$("#dirBack"),
+ decision:$("#decision"),decisionIcon:$("#decisionIcon"),decisionTitle:$("#decisionTitle"),decisionSub:$("#decisionSub"),decisionLive:$("#decisionLive"),
+ a1Card:$("#a1Card"),normalCard:$("#normalCard"),a1Time:$("#a1Time"),normalTime:$("#normalTime"),a1Eta:$("#a1Eta"),normalEta:$("#normalEta"),
+ a1Status:$("#a1Status"),normalStatus:$("#normalStatus"),a1Detail:$("#a1Detail"),normalDetail:$("#normalDetail"),
+ a1Bar:$("#a1Bar"),normalBar:$("#normalBar"),a1Diff:$("#a1Diff"),normalDiff:$("#normalDiff"),
+ dialog:$("#settingsDialog"),form:$("#settingsForm"),close:$("#closeBtn"),key:$("#tomtomKey"),sheetMsg:$("#sheetMsg")
+};
+
+let busy=false,timer=null;
+
+function safeGet(k){try{return window.localStorage ? localStorage.getItem(k) : ""}catch(e){return ""}}
+function safeSet(k,v){try{if(window.localStorage)localStorage.setItem(k,v);return true}catch(e){return false}}
+function safeRemove(k){try{if(window.localStorage)localStorage.removeItem(k)}catch(e){}}
+
+window.addEventListener("error",function(e){
+  try{
+    var msg=String((e&&e.message)||"");
+    if(!msg || msg==="Script error." || msg==="Script error") return;
+    showError("Errore iPhone v"+BUILD+": "+msg);
+  }catch(_){}
+});
+window.addEventListener("unhandledrejection",function(e){
+  try{
+    var msg=(e.reason && e.reason.message)?e.reason.message:String(e.reason||"errore");
+    showError("Errore iPhone v"+BUILD+": "+msg);
+  }catch(_){}
+});
+
+function clock(d=new Date()){
+ return new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);
+}
+function etaClock(minutes,baseTs=Date.now()){
+ const base=Number(baseTs)||Date.now();
+ return clock(new Date(base+Math.max(0,Number(minutes)||0)*60000));
+}
+function greeting(){
+ const h=Number(new Intl.DateTimeFormat("en",{hour:"2-digit",hourCycle:"h23",timeZone:"Europe/Rome"}).format(new Date()));
+ ui.greeting.textContent=h<12?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
+}
+function showError(msg=""){ui.error.textContent=msg;ui.error.classList.toggle("show",!!msg)}
+function setStatus(el,text,kind){el.textContent=text;el.className="routeStatus "+kind}
+function setBar(el,pct,kind){el.style.width=Math.max(3,Math.min(100,pct))+"%";el.className="trafficFill "+(kind||"")}
+
+function activeStore(direction=currentDirection){return direction==="back"?BACK_DATA_STORE:DATA_STORE}
+function directionInfo(direction=currentDirection){
+ return direction==="back"
+  ? {startKey:"work",endKey:"home",fallback:FIRENZE_SUD,label:"Firenze → Reggello",closure:"Firenze Sud → Incisa Reggello"}
+  : {startKey:"home",endKey:"work",fallback:INCISA,label:"Reggello → Firenze · Via Panciatichi",closure:"Incisa Reggello → Firenze Sud"};
+}
+function setDirection(direction,refreshNow=true){
+ currentDirection=direction==="back"?"back":"out";
+ const out=currentDirection==="out";
+ ui.dirOut.classList.toggle("active",out);
+ ui.dirBack.classList.toggle("active",!out);
+ ui.dirOut.setAttribute("aria-selected",out?"true":"false");
+ ui.dirBack.setAttribute("aria-selected",out?"false":"true");
+ ui.eyebrow.textContent=directionInfo().label;
+ if(!loadLast()){
+  ui.decision.className="decision loading";
+  ui.decisionIcon.textContent="↻";
+  ui.decisionTitle.textContent="CONTROLLO TRAFFICO";
+  ui.decisionSub.textContent="Confronto A1 e strada normale…";
+  ui.a1Time.textContent="--";ui.normalTime.textContent="--";
+  ui.a1Eta.innerHTML="<span>ARRIVO</span>--:--";
+  ui.normalEta.innerHTML="<span>ARRIVO</span>--:--";
+ }
+ if(refreshNow)refreshAll();
+}
+
+function migrateKey(){
+ let key=safeGet(KEY_STORE)||safeGet("commute.tomtomApiKey.v1")||"";
+ if(!key){
+  for(const old of ["morningCfgV25","morningMilanoV23","morningMilanoV22","morningMilanoV21","morningMilanoV20"]){
+   try{const o=JSON.parse(safeGet(old)||"{}");if(o.tomtom){key=o.tomtom;break}}catch(e){}
+  }
+ }
+ if(key)safeSet(KEY_STORE,key);
+ return key;
+}
+function getKey(){return safeGet(KEY_STORE)||migrateKey()||""}
+
+async function geocode(address){
+ const key=getKey();
+ const u="https://api.tomtom.com/search/2/geocode/"+encodeURIComponent(address)+".json?key="+encodeURIComponent(key)+"&limit=1&countrySet=IT&language=it-IT";
+ var r;
+ try{r=await fetch(u,{cache:"no-store",mode:"cors"});}
+ catch(e){throw new Error("Safari non riesce a collegarsi a TomTom (rete/CORS)");}
+ if(!r.ok)throw new Error("TomTom geocoding HTTP "+r.status);
+ const j=await r.json();
+ if(!j.results || !j.results.length)throw new Error("Indirizzo non trovato");
+ return j.results[0].position;
+}
+async function positions(){
+ try{
+  const p=JSON.parse(safeGet(POS_STORE)||"null");
+  if(p && p.home && p.home.lat && p.work && p.work.lat)return p;
+ }catch(e){}
+ const [home,work]=await Promise.all([geocode(HOME_ADDR),geocode(WORK_ADDR)]);
+ const p={home,work};safeSet(POS_STORE,JSON.stringify(p));return p;
+}
+async function routes(points,{avoidMotorways=false,maxAlternatives=0}={}){
+ const key=getKey();
+ const locs=points.map(p=>`${p.lat},${p.lon}`).join(":");
+ const q=new URLSearchParams({
+  key,traffic:"true",travelMode:"car",routeType:"fastest",
+  computeTravelTimeFor:"all",routeRepresentation:"polyline",departAt:"now"
+ });
+ q.append("sectionType","motorway");
+ q.append("sectionType","traffic");
+ if(avoidMotorways)q.set("avoid","motorways");
+ if(maxAlternatives)q.set("maxAlternatives",String(maxAlternatives));
+ const url=`https://api.tomtom.com/routing/1/calculateRoute/${locs}/json?${q}`;
+ let lastError=null;
+ for(let attempt=0;attempt<3;attempt++){
+  if(attempt)await new Promise(resolve=>setTimeout(resolve,attempt===1?700:1600));
+  let r;
+  try{r=await fetch(url,{cache:"no-store",mode:"cors"});}
+  catch(e){lastError=new Error("Safari non riesce a collegarsi a TomTom (rete/CORS)");continue;}
+  if(r.ok){
+   const j=await r.json(),found=Array.isArray(j.routes)?j.routes.filter(x=>x&&x.summary):[];
+   if(!found.length)throw new Error("TomTom non ha restituito un percorso");
+   return found;
+  }
+  let m="";
+  try{const j=await r.json();m=(j&&j.detailedError&&j.detailedError.message)||(j&&j.error&&j.error.description)||""}catch(e){}
+  lastError=new Error(`TomTom Routing ${r.status}${m?": "+m:""}`);
+  if(r.status!==429&&r.status<500)throw lastError;
+ }
+ throw lastError||new Error("TomTom temporaneamente non disponibile");
+}
+async function route(points,opt={}){
+ const found=await routes(points,opt);
+ return found[0];
+}
+function mins(sec){return Math.max(1,Math.round(Number(sec||0)/60))}
+function formatDuration(total){
+ total=Math.max(0,Math.round(Number(total)||0));
+ if(total<60)return {value:String(total),unit:"min",long:total+" min"};
+ const h=Math.floor(total/60),m=total%60;
+ return {value:h+" ora"+(h!==1?"e":"")+(m?" "+String(m).padStart(2,"0"):""),unit:m?"min":"",long:h+" ora"+(h!==1?"e":"")+(m?" e "+m+" minuti":"")};
+}
+function parseRoute(route){
+ const s=route.summary;
+ const current=mins(s.travelTimeInSeconds);
+ const delayReal=Math.max(0,Math.round(Number(s.trafficDelayInSeconds||0)/60));
+ const noTraffic=s.noTrafficTravelTimeInSeconds?mins(s.noTrafficTravelTimeInSeconds):Math.max(1,current-delayReal);
+ const ratio=current/Math.max(1,noTraffic);
+ const sections=Array.isArray(route.sections)?route.sections:[];
+ const motorway=sections.some(x=>String(x.sectionType||"").toLowerCase()==="motorway");
+ const trafficSections=sections.filter(x=>String(x.sectionType||"").toLowerCase()==="traffic");
+ const closed=trafficSections.some(x=>String(x.simpleCategory||"").toUpperCase()==="ROAD_CLOSURE");
+ return {current,delay:delayReal,noTraffic,ratio,motorway,closed};
+}
+function incidentBBox(){
+ const pts=[INCISA,A1_CHIANTI,FIRENZE_SUD];
+ const pad=.025;
+ const lats=pts.map(p=>p.lat),lons=pts.map(p=>p.lon);
+ return [
+  Math.min(...lons)-pad,
+  Math.min(...lats)-pad,
+  Math.max(...lons)+pad,
+  Math.max(...lats)+pad
+ ].map(x=>Number(x.toFixed(6))).join(",");
+}
+async function fetchA1Incidents(){
+ const key=getKey();
+ if(!key)return [];
+ const fields="{incidents{type,geometry{type,coordinates},properties{id,iconCategory,magnitudeOfDelay,events{description,code,iconCategory},startTime,endTime,from,to,length,delay,roadNumbers,timeValidity,lastReportTime}}}";
+ const q=new URLSearchParams({
+  key,
+  bbox:incidentBBox(),
+  fields,
+  language:"it-IT",
+  timeValidityFilter:"present",
+  categoryFilter:"1,3,7,8,9,14"
+ });
+ const url="https://api.tomtom.com/traffic/services/5/incidentDetails?"+q;
+ try{
+  const r=await fetch(url,{cache:"no-store",mode:"cors"});
+  if(!r.ok)return [];
+  const j=await r.json();
+  return Array.isArray(j.incidents)?j.incidents:[];
+ }catch(e){
+  return [];
+ }
+}
+function incidentCategoryName(n){
+ return ({1:"INCIDENTE",3:"PERICOLO",7:"CORSIA CHIUSA",8:"CHIUSURA",9:"LAVORI",14:"VEICOLO IN AVARIA"})[Number(n)]||"";
+}
+function relevantA1Incident(incidents){
+ const all=(Array.isArray(incidents)?incidents:[]).map(i=>{
+  const p=i&&i.properties?i.properties:{};
+  const roads=Array.isArray(p.roadNumbers)?p.roadNumbers.map(x=>String(x).toUpperCase().replace(/\s/g,"")):[];
+  const ev=Array.isArray(p.events)?p.events:[];
+  const cats=[p.iconCategory,...ev.map(x=>x&&x.iconCategory)].map(Number).filter(Number.isFinite);
+  const descriptions=ev.map(x=>String((x&&x.description)||"").trim()).filter(Boolean);
+  return {raw:i,properties:p,roads,cats,descriptions};
+ }).filter(x=>x.roads.some(r=>r==="A1"||r.includes("A1")));
+ if(!all.length)return null;
+ const priority=x=>{
+  if(x.cats.includes(9))return 60;
+  if(x.cats.includes(1))return 50;
+  if(x.cats.includes(8))return 45;
+  if(x.cats.includes(7))return 35;
+  if(x.cats.includes(14))return 25;
+  if(x.cats.includes(3))return 15;
+  return 0;
+ };
+ all.sort((a,b)=>priority(b)-priority(a));
+ const x=all[0],cat=x.cats.find(v=>[9,1,8,7,14,3].includes(v));
+ return {
+  category:Number(cat)||Number(x.properties.iconCategory)||0,
+  label:incidentCategoryName(cat||x.properties.iconCategory),
+  description:x.descriptions[0]||"",
+  from:String(x.properties.from||""),
+  to:String(x.properties.to||""),
+  lastReportTime:String(x.properties.lastReportTime||"")
+ };
+}
+function closureState(data){
+ const closed=!!(data&&data.a1&&data.a1.closed);
+ const incident=data&&data.a1Incident?data.a1Incident:null;
+ let text="CHIUSA",reason="";
+ if(closed&&incident){
+  if(incident.category===9){text="CHIUSA PER LAVORI";reason="Lavori segnalati da TomTom";}
+  else if(incident.category===1){text="CHIUSA PER INCIDENTE";reason="Incidente segnalato da TomTom";}
+  else if(incident.category===14){text="CHIUSA · VEICOLO IN AVARIA";reason="Veicolo in avaria segnalato da TomTom";}
+  else if(incident.category===7){text="CHIUSA · CORSIA CHIUSA";reason="Chiusura di corsia segnalata da TomTom";}
+  else {reason=incident.label?incident.label.charAt(0)+incident.label.slice(1).toLowerCase()+" segnalata da TomTom":"";}
+ }
+ const detail=closed
+  ?"⛔ "+(reason||"Chiusura segnalata da TomTom sul percorso A1")+(incident&&incident.description?" · "+incident.description:"")
+  :"";
+ return {closed,text,detail,incident};
+}
+function stabilizeTraffic(kind,x,previousData){
+ let effectiveDelay=Math.max(0,Number(x.delay)||0);
+ let base=Math.max(1,Number(x.noTraffic)||Math.max(1,x.current-effectiveDelay));
+
+ // Non trascinare vecchi rallentamenti sui tempi normali: sotto 55 minuti
+ // vale sempre il dato TomTom corrente. Evita 51 min "rallentata" su un device
+ // e 51 min "scorrevole" su un altro per colpa dello storico locale.
+ if(kind==="a1"){
+  if(x.current>=65 && effectiveDelay<15) effectiveDelay=15;
+  else if(x.current>=55 && effectiveDelay<7) effectiveDelay=7;
+ }
+
+ if(effectiveDelay>x.delay || base<x.noTraffic){
+  const coherentBase=Math.max(1,Math.min(base,x.current-effectiveDelay));
+  return {...x,delay:effectiveDelay,noTraffic:coherentBase,ratio:x.current/coherentBase,stabilized:true};
+ }
+ return x;
+}
+function a1Level(x,closure){
+ if(closure.closed)return {text:closure.text||"CHIUSA",kind:"bad",icon:"⛔",closed:true};
+ if(!x.motorway)return {text:"NON PERCORRIBILE",kind:"bad",icon:"⛔",closed:true};
+ // Criterio unico e leggibile per questa tratta, identico in entrambe le direzioni.
+ // 51 min deve avere lo stesso stato sia in andata sia in ritorno.
+ if(x.current>=75)return {text:"MOLTO RALLENTATA",kind:"bad",icon:"🔴"};
+ if(x.current>=65)return {text:"CODA PESANTE",kind:"bad",icon:"🔴"};
+ if(x.current>=55)return {text:"RALLENTATA",kind:"warn",icon:"🟠"};
+ return {text:"SCORREVOLE",kind:"ok",icon:"🟢"};
+}
+function normalLevel(x){
+ if(x.delay>=20||x.ratio>=1.45)return {text:"RALLENTATA",kind:"bad"};
+ if(x.delay>=8||x.ratio>=1.22)return {text:"TRAFFICO",kind:"warn"};
+ return {text:"SCORREVOLE",kind:"ok"};
+}
+function choice(a1,norm,closure){
+ const blocked=closure.closed||!a1.motorway||a1.delay>=30||a1.ratio>=1.65;
+ if(blocked)return "NOA1";
+ const d=a1.current-norm.current;
+ if(d<=-2)return "A1";
+ if(d>=2)return "NOA1";
+ return "TIE";
+}
+function trafficView(data){
+ const a1=data.a1,norm=data.norm,closure=closureState(data);
+ const al=a1Level(a1,closure),nl=normalLevel(norm),c=choice(a1,norm,closure);
+ return {
+  schema:1,
+  choice:c,
+  diff:Math.abs(a1.current-norm.current),
+  a1Status:{text:al.icon+" "+al.text,kind:al.kind,closed:!!al.closed},
+  normalStatus:{text:nl.text,kind:nl.kind}
+ };
+}
+function renderTraffic(data,state="live"){
+ const {a1,norm}=data, closure=closureState(data), view=data.view||trafficView(data), c=view.choice;
+ const diff=Number(view.diff)||Math.abs(a1.current-norm.current);
+ const al=view.a1Status||trafficView(data).a1Status;
+ const nl=view.normalStatus||trafficView(data).normalStatus;
+
+ const a1Fmt=formatDuration(a1.current), normFmt=formatDuration(norm.current);
+ ui.a1Time.textContent=a1Fmt.value; ui.normalTime.textContent=normFmt.value;
+ const a1Unit=ui.a1Time.nextElementSibling, normUnit=ui.normalTime.nextElementSibling;
+ if(a1Unit)a1Unit.textContent=a1Fmt.unit;
+ if(normUnit)normUnit.textContent=normFmt.unit;
+ const baseTs=Number(data.ts)||Date.now();
+ ui.a1Eta.innerHTML="<span>ARRIVO</span>"+etaClock(a1.current,baseTs);
+ ui.normalEta.innerHTML="<span>ARRIVO</span>"+etaClock(norm.current,baseTs);
+ setStatus(ui.a1Status,al.text,al.kind);
+ setStatus(ui.normalStatus,nl.text,nl.kind);
+ ui.a1Detail.textContent=closure.closed?closure.detail:(!a1.motorway?"⛔ A1 non percorribile: TomTom devia fuori autostrada":(a1.delay?`+${a1.delay} min per traffico · senza traffico ~${a1.noTraffic} min`:`nessun ritardo significativo · ~${a1.noTraffic} min senza traffico`));
+ ui.normalDetail.textContent=(norm.motorway?"⚠ TomTom ha inserito un tratto autostradale · ":"Percorso più veloce senza autostrada · ")+(norm.delay?`+${norm.delay} min per traffico · senza traffico ~${norm.noTraffic} min`:`~${norm.noTraffic} min senza traffico`);
+ setBar(ui.a1Bar,Math.min(100,15+a1.delay*2.7),al.kind);
+ setBar(ui.normalBar,Math.min(100,15+norm.delay*2.7),nl.kind);
+ ui.a1Card.classList.toggle("recommended",c==="A1");
+ ui.normalCard.classList.toggle("recommended",c==="NOA1");
+
+ ui.decision.className="decision "+(c==="A1"?"a1":c==="NOA1"?"noa1":"tie");
+ ui.decisionLive.textContent=state==="live"?"LIVE":"ULTIMO DATO";
+ if(c==="A1"){
+   ui.decisionIcon.textContent="🛣️";
+   ui.decisionTitle.textContent="A1";
+   ui.decisionSub.textContent=`A1 ${formatDuration(a1.current).long} · normale ${formatDuration(norm.current).long} · risparmi ${diff} min`;
+   ui.a1Diff.textContent=`${diff} min più veloce`;ui.normalDiff.textContent=`${diff} min più lenta`;
+ } else if(c==="NOA1"){
+   ui.decisionIcon.textContent=al.closed?"⛔":"↪️";
+   ui.decisionTitle.textContent="STRADA NORMALE";
+   ui.decisionSub.textContent=al.closed?`Normale ${formatDuration(norm.current).long}`:`Normale ${formatDuration(norm.current).long} · A1 ${formatDuration(a1.current).long}${diff?" · risparmi "+diff+" min":""}`;
+   ui.a1Diff.textContent=al.closed?al.text:`${diff} min più lenta`;ui.normalDiff.textContent=al.closed?"Percorso consigliato":`${diff} min più veloce`;
+ } else {
+   ui.decisionIcon.textContent="≈";
+   ui.decisionTitle.textContent="TEMPI SIMILI";
+   ui.decisionSub.textContent=`A1 ${formatDuration(a1.current).long} · normale ${formatDuration(norm.current).long}`;
+   ui.a1Diff.textContent="Tempi equivalenti";ui.normalDiff.textContent="Tempi equivalenti";
+ }
+}
+function loadLast(direction=currentDirection,renderResult=true){
+ const dir=direction==="back"?"back":"out";
+ try{
+  const d=JSON.parse(safeGet(activeStore(dir))||"null");
+  if(d&&d.a1&&d.norm){
+   if(!d.view||d.view.schema!==1){
+    d.view=trafficView(d);
+    safeSet(activeStore(dir),JSON.stringify(d));
+   }
+   if(renderResult && currentDirection===dir)renderTraffic(d,"stale");
+   return true;
+  }
+ }catch(e){}
+ return false;
+}
+async function refreshTraffic(direction=currentDirection,renderResult=true){
+ const dir=direction==="back"?"back":"out";
+ if(!getKey()){
+  if(!loadLast(dir,renderResult) && renderResult)showError("Inserisci la chiave TomTom da ⚙︎ per attivare il traffico.");
+  return false;
+ }
+ const p=await positions();
+ const info=directionInfo(dir);
+ const start=p[info.startKey],end=p[info.endKey];
+
+ // Stessa logica stabile 37.11 in entrambe le direzioni:
+ // fino a 5 alternative dirette per A1 + percorso diretto con autostrade escluse.
+ const [a1Options,normr]=await Promise.all([
+   routes([start,end],{maxAlternatives:5}),
+   route([start,end],{avoidMotorways:true})
+ ]);
+ const motorwayOptions=a1Options
+   .map(raw=>({raw,parsed:parseRoute(raw)}))
+   .filter(x=>x.parsed.motorway)
+   .sort((a,b)=>a.parsed.current-b.parsed.current);
+ let a1=motorwayOptions.length?motorwayOptions[0].parsed:null;
+ if(!a1){
+   const fallback=parseRoute(await route([start,info.fallback,end]));
+   if(fallback.motorway)a1=fallback;
+ }
+ let norm=parseRoute(normr);
+ if(!a1||!a1.motorway)throw new Error("Percorso A1 non valido: TomTom non sta usando l'autostrada.");
+ if(norm.motorway)throw new Error("Percorso normale non valido: TomTom ha inserito un tratto autostradale.");
+
+ // Leggi il dato precedente PRIMA di sovrascriverlo: serve a evitare falsi
+ // passaggi a "SCORREVOLE" quando il tempo resta invariato ma TomTom perde il delay.
+ let previousData=null;
+ try{previousData=JSON.parse(safeGet(activeStore(dir))||"null")}catch(e){}
+ a1=stabilizeTraffic("a1",a1,previousData);
+ norm=stabilizeTraffic("norm",norm,previousData);
+
+ const incidents=await fetchA1Incidents();
+ const a1Incident=relevantA1Incident(incidents);
+ const data={a1,norm,a1Incident,ts:Date.now()};
+ data.view=trafficView(data);
+ safeSet(activeStore(dir),JSON.stringify(data));
+ if(renderResult && currentDirection===dir){
+  renderTraffic(data,"live");
+  ui.meta.textContent="Traffico live · aggiornato "+clock();
+ }
+ return true;
+}
+
+async function refreshAll(){
+ if(busy)return false;
+ busy=true;ui.refresh.textContent="…";ui.refresh.disabled=true;showError("");
+ let ok=false,errorMessage="";
+ const displayDirection=currentDirection;
+ const otherDirection=displayDirection==="out"?"back":"out";
+ try{
+   // Aggiorna prima la direzione visibile, poi anche l'altra senza cambiare la schermata.
+   // Ogni dispositivo legge TomTom direttamente dalla stessa PWA: nessuna sincronizzazione esterna.
+   ok=await refreshTraffic(displayDirection,true);
+   try{
+    await refreshTraffic(otherDirection,false);
+   }catch(otherError){
+    console.warn("traffic background sync "+otherDirection,otherError);
+   }
+ }catch(e){
+   errorMessage=e&&e.message?e.message:"Traffico non disponibile";
+   const cached=loadLast(displayDirection,true);
+   ui.meta.textContent=cached?"Ultimo dato disponibile · nuovo tentativo automatico":"Traffico temporaneamente non disponibile";
+   if(!cached){
+     const serverError=/TomTom Routing (429|5\d\d)/.test(errorMessage);
+     showError(serverError?"TomTom ha restituito un errore temporaneo. Riprovo automaticamente.":errorMessage);
+   }
+ }finally{
+   busy=false;ui.refresh.textContent="↻";ui.refresh.disabled=false;
+ }
+ return ok;
+}
+function openSettings(){
+ ui.key.value=getKey();ui.sheetMsg.textContent="";
+ ui.dialog.classList.add("open");ui.dialog.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+}
+function closeSettings(){
+ ui.dialog.classList.remove("open");ui.dialog.setAttribute("aria-hidden","true");
+ document.body.style.overflow="";
+}
+ui.settings.addEventListener("click",openSettings);ui.close.addEventListener("click",closeSettings);
+ui.dirOut.addEventListener("click",()=>setDirection("out"));
+ui.dirBack.addEventListener("click",()=>setDirection("back"));
+ui.refresh.addEventListener("click",refreshAll);
+ui.form.addEventListener("submit",async e=>{
+ e.preventDefault();const k=ui.key.value.trim();
+ if(!k){ui.sheetMsg.textContent="Inserisci la chiave TomTom.";return}
+ safeSet(KEY_STORE,k);safeRemove(POS_STORE);ui.sheetMsg.textContent="Salvata. Verifico…";
+ try{await refreshAll();ui.sheetMsg.textContent="Chiave salvata.";setTimeout(closeSettings,450)}
+ catch(e){ui.sheetMsg.textContent=e.message||"Verifica non riuscita"}
+});
+ui.dialog.addEventListener("click",function(e){if(e.target===ui.dialog)closeSettings();});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshAll()});
+
+// Elimina il vecchio cache-first del solo progetto Dashboard: evita che iPhone riapra file obsoleti.
+try{
+ if("serviceWorker" in navigator){
+   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>{
+     try{if(String(r.scope||"").includes("/Dashboard/"))r.unregister();}catch(e){}
+   })).catch(()=>{});
+ }
+ if("caches" in window){
+   caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("commute-dashboard-")).map(k=>caches.delete(k)))).catch(()=>{});
+ }
+}catch(e){}
+
+greeting();setDirection("out",false);setInterval(greeting,60000);
+(async()=>{
+ loadLast();
+ await refreshAll();
+ if(!getKey())setTimeout(openSettings,350);
+})();
+timer=setInterval(refreshAll,REFRESH_MS);
+})();
+</script>
+</body>
+</html>

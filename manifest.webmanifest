@@ -1,11 +1,11 @@
 {
   "name": "Traffico",
   "short_name": "Traffico",
-  "start_url": "./index.html?v=trace1",
+  "start_url": "./index.html?v=trace2",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eef2f7",
-  "theme_color": "#172c4d",
+  "background_color": "#f4f6fa",
+  "theme_color": "#132b4c",
   "description": "Dashboard traffico Reggello-Firenze: confronto A1 e strada normale.",
   "icons": [
     {
