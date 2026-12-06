@@ -1,7 +1,7 @@
 {
   "name": "Traffico",
   "short_name": "Traffico",
-  "start_url": "./index.html?v=trace7",
+  "start_url": "./index.html?v=trace8",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",
