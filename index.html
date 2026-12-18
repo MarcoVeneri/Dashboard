@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <title>Traffico</title>
-<meta name="dashboard-build" content="10">
+<meta name="dashboard-build" content="11">
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-italia@2/dist/css/bootstrap-italia.min.css">
@@ -82,6 +82,9 @@ input{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);b
 @media(prefers-color-scheme:dark){:root{--bg:#101f30;--panel:#172c40;--ink:#f0f6fc;--muted:#b8c9d9;--line:#385067;--accent:#8ab7ff;--tint:#20394f;--head:#0066cc}}
 html,body{font-family:"Titillium Web",system-ui,sans-serif}.header{border-radius:0 0 4px 4px;gap:8px}.brand{font-size:25px;letter-spacing:0;font-weight:700}.brandmark,.circle,.routes,.sheet,.save,input,.error{border-radius:4px}.content{padding-top:12px}.intro{margin-bottom:10px}.eyebrow{font-size:clamp(20px,5.5vw,28px);font-weight:700;letter-spacing:0}.directionSwitch{margin-bottom:12px;gap:8px}.directionBtn{font-size:14px;min-height:44px}.boardTitle{font-size:20px;letter-spacing:0}.boardCaption{margin-bottom:8px}.route{padding-top:12px;padding-bottom:12px;row-gap:5px}.routeName{font-weight:700}.routeTime{font-weight:750}.routeStatus{border-radius:4px}.save{background:#0066cc}.sourceNote{margin-top:8px}
 @media(min-width:850px){.app{width:min(100%,1080px);padding-top:20px}.header{border-radius:4px;padding:14px 22px}.content{padding:18px 22px}.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;border:0;padding:0;overflow:visible}.routes:before,.route:before{display:none}.route,.route+.route{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:16px;grid-template-columns:minmax(0,1fr) auto}.route.recommended{border-left-color:var(--green)}.routeMain{flex-direction:column;align-items:flex-end;gap:5px}.routeTime{font-size:38px}.routeEta{font-size:22px}.modal{align-items:center}}
+
+/* Compact vertical rhythm; override framework heading margins */
+#greeting{display:none!important}.intro{margin:0 0 6px!important;padding:0!important}.eyebrow{margin:0 0 3px!important;line-height:1.2;font-size:clamp(18px,5vw,25px)}#meta{margin:0!important;line-height:1.3;font-size:12px}.content{padding-top:8px}.directionSwitch{margin:0 0 8px!important}.directionBtn{min-height:40px;padding:5px 2px}.boardTitle{margin:0 0 2px!important;line-height:1.2}.boardCaption{margin:0 0 6px!important;line-height:1.3}.header{padding-bottom:10px;padding-top:max(10px,env(safe-area-inset-top))}.route{padding-block:10px}.sourceNote{margin:6px 0 0!important}
 </style>
 </head>
 <body>
