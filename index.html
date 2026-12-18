@@ -17,9 +17,10 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <title>Traffico</title>
-<meta name="dashboard-build" content="8">
+<meta name="dashboard-build" content="9">
 
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-italia@2/dist/css/bootstrap-italia.min.css">
 <style>
 
 /* TRACE UI 2.0 — journey board; all runtime IDs preserved */
@@ -75,11 +76,17 @@ input{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);b
 /* Hide recommendation panel, retain live route comparison and runtime hooks. */
 #decision{display:none!important}
 
+
+/* Bootstrap Italia compact journey dashboard */
+:root{--bg:#f2f7fc;--panel:#fff;--ink:#17324d;--muted:#52677b;--line:#dce3e9;--accent:#0066cc;--tint:#e7f1fc;--head:#0066cc}
+@media(prefers-color-scheme:dark){:root{--bg:#101f30;--panel:#172c40;--ink:#f0f6fc;--muted:#b8c9d9;--line:#385067;--accent:#8ab7ff;--tint:#20394f;--head:#0066cc}}
+html,body{font-family:"Titillium Web",system-ui,sans-serif}.header{border-radius:0 0 4px 4px;gap:8px}.brand{font-size:25px;letter-spacing:0;font-weight:700}.brandmark,.circle,.routes,.sheet,.save,input,.error{border-radius:4px}.content{padding-top:12px}.intro{margin-bottom:10px}.eyebrow{font-size:clamp(20px,5.5vw,28px);font-weight:700;letter-spacing:0}.directionSwitch{margin-bottom:12px;gap:8px}.directionBtn{font-size:14px;min-height:44px}.boardTitle{font-size:20px;letter-spacing:0}.boardCaption{margin-bottom:8px}.route{padding-top:12px;padding-bottom:12px;row-gap:5px}.routeName{font-weight:700}.routeTime{font-weight:750}.routeStatus{border-radius:4px}.save{background:#0066cc}.sourceNote{margin-top:8px}
+@media(min-width:850px){.app{width:min(100%,1080px);padding-top:20px}.header{border-radius:4px;padding:14px 22px}.content{padding:18px 22px}.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;border:0;padding:0;overflow:visible}.routes:before,.route:before{display:none}.route,.route+.route{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:16px;grid-template-columns:minmax(0,1fr) auto}.route.recommended{border-left-color:var(--green)}.routeMain{flex-direction:column;align-items:flex-end;gap:5px}.routeTime{font-size:38px}.routeEta{font-size:22px}.modal{align-items:center}}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="header"><div><div class="brand"><span class="brandmark" aria-hidden="true">↗</span>Traffico</div><div class="buildMark">TRACE UI 2.0 · JOURNEY BOARD</div></div><div class="actions">
+  <header class="header"><div><div class="brand"><span class="brandmark" aria-hidden="true">↗</span>Traffico</div><div class="buildMark">BOOTSTRAP ITALIA</div></div><div class="actions">
       <button id="refreshBtn" class="circle" type="button" aria-label="Aggiorna">↻</button>
       <button id="settingsBtn" class="circle" type="button" aria-label="Impostazioni">⚙︎</button>
     </div></header>
@@ -139,7 +146,7 @@ input{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);b
     <input id="tomtomKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Incolla la chiave">
     <button class="save" type="submit">Salva e verifica</button>
     <div id="sheetMsg" class="sheetMsg"></div>
-    <div class="version">Traffico · Trace UI 2.0</div>
+    <div class="version">Traffico · Bootstrap Italia</div>
   </form>
 </div>
 
